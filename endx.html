@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة لؤلؤة لطب الأسنان</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ink:#0B3C49; --muted:#365157; --accent:#0B6E6A; --bg:#F6FAF9; --tint:#EAF4F2;
+  --line:#D3E3E1; --wa:#0E7A40; --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:17px}
+h1,h2,h3{font-family:'Cairo',sans-serif;margin:0;line-height:1.3}
+p{margin:0}
+a{color:var(--accent)}
+a:hover{color:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.section{padding:80px 0}
+.tint{background:var(--tint)}
+
+/* top bar */
+.topbar{background:var(--white);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{display:block;font-family:'Cairo',sans-serif;font-weight:800;font-size:24px;line-height:1.2}
+.brand small{display:block;font-size:13px;color:#4A6468;line-height:1.2}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:500;font-size:16px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{color:#fff;filter:brightness(1.1)}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-lg{min-height:52px;padding:0 32px;font-size:18px}
+
+/* hero */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-block:72px}
+.hero-text{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.eyebrow{font-weight:700;font-size:15px;color:var(--accent)}
+.hero h1{font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1.25;text-wrap:balance}
+.hero p{font-size:19px;max-width:520px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.card-book{flex:1 1 360px;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.card-book h2{font-weight:800;font-size:26px}
+.field{display:flex;flex-direction:column;gap:10px}
+.field span{font-weight:700;font-size:15px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #B9CFCC;background:#fff;color:var(--ink);font-family:inherit;font-weight:500;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.summary{background:var(--tint);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--muted)}
+.card-book .btn{border-radius:14px;min-height:52px;font-size:18px}
+.note{font-size:14px;color:#4A6468;text-align:center}
+
+/* sections */
+.head{display:flex;flex-direction:column;gap:8px;margin-bottom:40px}
+.head h2{font-weight:800;font-size:40px}
+.head p{color:var(--muted);max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-weight:700;font-size:21px}
+.card p{font-size:16px;color:var(--muted)}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--tint);display:flex;align-items:center;justify-content:center}
+.ico svg,.check svg{fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round}
+.ico svg{stroke-width:1.6}
+
+/* before / after */
+.pair{display:flex;flex-direction:column;gap:12px}
+.pair-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.slot{width:100%;aspect-ratio:4/3;background:#DCEBE9;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;overflow:hidden}
+.slot.after{background:#CFE5E2}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.pair strong{font-weight:700}
+
+/* doctor */
+.doctor{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.doctor-photo{flex:1 1 320px;min-width:0;max-width:420px}
+.doctor-photo .slot{aspect-ratio:4/5;border-radius:24px;background:#CFE5E2}
+.doctor-text{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.doctor-text h2{font-weight:800;font-size:40px}
+.doctor-text p{color:var(--muted)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.checks li{display:flex;align-items:center;gap:12px;font-weight:500}
+.check svg{stroke-width:2}
+
+/* branches */
+.branch{align-items:flex-start;gap:10px}
+.branch h3{font-size:24px}
+.branch span{color:var(--muted)}
+.branch a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+/* closing */
+.cta{background:var(--ink)}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;padding-block:80px}
+.cta .txt{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.cta h2{font-weight:800;font-size:40px;color:#fff}
+.cta p{color:#CFE5E2;font-size:18px}
+.cta .btn{min-height:56px;padding:0 40px;font-size:19px}
+footer{background:#fff}
+footer .wrap{padding-block:24px;font-size:14px;color:#4A6468;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0B6E6A" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3C5 3 3.5 5 3.5 7.5c0 2 .9 3.4 1.5 5.2.7 2 .9 4.3 1.8 6.3.4.9 1.3 1.2 1.8.3.6-1.2.9-3 1.5-3.8.5-.6 1.1-.6 1.6 0 .6.8.9 2.6 1.5 3.8.5.9 1.4.6 1.8-.3.9-2 1.1-4.3 1.8-6.3.6-1.8 1.5-3.2 1.5-5.2C20.5 5 19 3 16.5 3c-1.8 0-2.8.8-4.5.8S9.3 3 7.5 3z"/></svg>
+      <div><b>لؤلؤة</b><small>لطب وتجميل الأسنان</small></div>
+    </div>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="#services">الخدمات</a>
+      <a href="#results">قبل وبعد</a>
+      <a href="#doctor">الدكتور</a>
+      <a href="#branches">الفروع</a>
+    </nav>
+    <a class="btn btn-wa wa-link" href="#">احجز على واتساب</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<main>
+<div class="wrap hero">
+  <div class="hero-text">
+    <span class="eyebrow">عيادة أسنان في الشيخ زايد وحدائق الأهرام</span>
+    <h1>ابتسامة سليمة، وثقة تبان من أول نظرة</h1>
+    <p>تقويم، تجميل، حشو، زراعة وتنظيف على إيد دكتور متخصص. اختار الخدمة والفرع وابعت حجزك على واتساب في ثانية، من غير مكالمات.</p>
+    <div class="row">
+      <a class="btn btn-wa btn-lg wa-link" href="#">احجز على واتساب</a>
+      <a class="btn btn-line btn-lg" href="#services">شوف الخدمات</a>
+    </div>
+  </div>
+
+  <div class="card-book">
+    <h2>احجز معادك في ثانية</h2>
+    <div class="field">
+      <span id="svc-label">اختار الخدمة</span>
+      <div class="chips" id="services-chips" role="group" aria-labelledby="svc-label"></div>
+    </div>
+    <div class="field">
+      <span id="br-label">اختار الفرع</span>
+      <div class="chips" id="branches-chips" role="group" aria-labelledby="br-label"></div>
+    </div>
+    <div class="summary" id="summary" aria-live="polite"></div>
+    <a class="btn btn-wa wa-link" href="#">ابعت الحجز على واتساب</a>
+    <span class="note"></span>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="section tint" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>خدمات العيادة</h2>
+      <p>كل علاج بيبدأ بكشف وخطة واضحة وسعر معروف قبل ما نبدأ.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M8 8v8M12 8v8M16 8v8M3 12h18"/></svg></div>
+        <h3>تقويم الأسنان</h3>
+        <p>تقويم معدني وشفاف لتعديل ترتيب الأسنان، مع متابعة شهرية وخطة واضحة لمدة العلاج.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3C5 3 3.5 5 3.5 7.5c0 2 .9 3.4 1.5 5.2.7 2 .9 4.3 1.8 6.3.4.9 1.3 1.2 1.8.3.6-1.2.9-3 1.5-3.8.5-.6 1.1-.6 1.6 0 .6.8.9 2.6 1.5 3.8.5.9 1.4.6 1.8-.3.9-2 1.1-4.3 1.8-6.3.6-1.8 1.5-3.2 1.5-5.2C20.5 5 19 3 16.5 3c-1.8 0-2.8.8-4.5.8S9.3 3 7.5 3z"/></svg></div>
+        <h3>حشو وعلاج عصب</h3>
+        <p>علاج التسوس والالتهابات بدون ألم، وحشو بنفس لون سنانك.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div>
+        <h3>تجميل الأسنان</h3>
+        <p>فينير وابتسامة متناسقة مع شكل وجهك، بنتيجة طبيعية.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v4H8zM9 7l1.2 14h3.6L15 7M9.5 11h5M9.8 15h4.4"/></svg></div>
+        <h3>زراعة الأسنان</h3>
+        <p>تعويض السن المفقود بزرعة ثابتة تحس بيها زي سنانك الطبيعية.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.8 9 7 12 3z"/></svg></div>
+        <h3>تنظيف وتبييض</h3>
+        <p>إزالة الجير والتصبغات وتبييض آمن في جلسة واحدة.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2M9 9.5h.01M15 9.5h.01"/></svg></div>
+        <h3>أسنان الأطفال</h3>
+        <p>كشف هادي وعلاج لطيف يخلي طفلك يحب زيارة الدكتور.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Before / after -->
+<section class="section" id="results">
+  <div class="wrap">
+    <div class="head">
+      <h2>قبل وبعد</h2>
+      <p>حالات اتعالجت في العيادة، بصور المرضى الحقيقية.</p>
+    </div>
+    <div class="grid-2">
+      <div class="pair">
+        <div class="pair-imgs">
+          <!-- استبدل الـ div ده بـ <img src="before1.jpg" alt="قبل العلاج"> -->
+          <div class="slot"><img src="fota/Gemini_Generated_Image_9vz2779vz2779vz2.jpeg" alt="قبل علاج التقويم"></div>
+          <div class="slot after"><img src="fota/Gemini_Generated_Image_9vz2779vz2779vz2 (1).jpeg" alt="بعد علاج التقويم"></div>
+        </div>
+        <strong></strong>
+      </div>
+      <div class="pair">
+        <div class="pair-imgs">
+          <div class="slot"><img src="fota/Gemini_Generated_Image_5fj0ss5fj0ss5fj0.jpeg" alt="قبل التجميل"></div>
+          <div class="slot after"><img src="fota/Gemini_Generated_Image_5fj0ss5fj0ss5fj0 (1).jpeg" alt="بعد التجميل"></div>
+        </div>
+        <strong></strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Doctor -->
+<section class="section tint" id="doctor">
+  <div class="wrap doctor">
+    <div class="doctor-photo">
+      <div class="slot"><img src="fota/unnamed.jpg" alt=""></div>
+    </div>
+    <div class="doctor-text">
+      <span class="eyebrow">اتعرف على الدكتور</span>
+      <h2>د. [محمد ناصرالدين]</h2>
+      <p> بنشرح الحالة قبل أي علاج، ونحدد خطة وسعر واضحين من الأول، من غير مفاجآت.</p>
+      <ul class="checks">
+        <li class="check"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>كشف وخطة علاج مكتوبة</li>
+        <li class="check"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>أدوات معقمة لكل مريض</li>
+        <li class="check"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>متابعة بعد العلاج على واتساب</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Branches -->
+<section class="section" id="branches">
+  <div class="wrap">
+    <div class="head"><h2>فروعنا</h2></div>
+    <div class="grid-2">
+      <div class="card branch">
+        <h3>فرع الشيخ زايد</h3>
+        <span>العنوان: [العنوان بالتفصيل]</span>
+        <span>المواعيد: [من الساعة إلى الساعة]</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=عيادة+أسنان+الشيخ+زايد" target="_blank" rel="noopener">افتح الخريطة</a>
+      </div>
+      <div class="card branch">
+        <h3>فرع حدائق الأهرام</h3>
+        <span>العنوان: [العنوان بالتفصيل]</span>
+        <span>المواعيد: [من الساعة إلى الساعة]</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=عيادة+أسنان+حدائق+الأهرام" target="_blank" rel="noopener">افتح الخريطة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing call -->
+<section class="cta">
+  <div class="wrap">
+    <div class="txt">
+      <h2>جاهز تبدأ؟</h2>
+      <p>ابعتلنا على واتساب واحنا نرد عليك ونحدد أقرب معاد.</p>
+    </div>
+    <a class="btn btn-wa wa-link" href="#">احجز على واتساب</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© عيادة لؤلؤة لطب وتجميل الأسنان</span>
+    <span>نموذج تصميم تجريبي</span>
+  </div>
+</footer>
+
+<script>
+  // ===== غيّر ده بس =====
+  var WHATSAPP_NUMBER = "201000000000"; // رقم العيادة بالصيغة الدولية بدون + (مصر: 20 ثم الرقم بدون الصفر)
+  var SERVICES = ["تقويم الأسنان", "حشو وعلاج عصب", "تجميل الأسنان", "زراعة أسنان", "تنظيف وتبييض", "أسنان الأطفال"];
+  var BRANCHES = ["الشيخ زايد", "حدائق الأهرام"];
+  // =======================
+
+  var state = { service: 0, branch: 0 };
+
+  function renderChips(containerId, list, key) {
+    var box = document.getElementById(containerId);
+    box.innerHTML = "";
+    list.forEach(function (label, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = label;
+      b.setAttribute("aria-pressed", String(state[key] === i));
+      b.addEventListener("click", function () {
+        state[key] = i;
+        update();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function update() {
+    var service = SERVICES[state.service];
+    var branch = BRANCHES[state.branch];
+    var msg = "السلام عليكم، عايز أحجز كشف " + service + " في فرع " + branch;
+    var link = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+    document.querySelectorAll(".wa-link").forEach(function (a) {
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+    document.getElementById("summary").textContent =
+      "هنفتحلك واتساب برسالة جاهزة: كشف " + service + " في فرع " + branch + ".";
+    renderChips("services-chips", SERVICES, "service");
+    renderChips("branches-chips", BRANCHES, "branch");
+  }
+
+  update();
+</script>
+</body>
+</html>
